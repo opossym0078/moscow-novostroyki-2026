@@ -28,6 +28,8 @@
   };
 
   let map = null;
+  let yandexSchemeLayer = null;
+  let yandexSatelliteLayer = null;
   let shortlistLayer = null;
   let reserveLayer = null;
   let rejectedLayer = null;
@@ -58,19 +60,37 @@
     return Math.round(rub / 1000).toLocaleString('ru-RU') + ' тыс. ₽';
   }
 
-  /* ---------------- Map ---------------- */
+  /* ---------------- Map (Yandex Tiles in EPSG:3395) ---------------- */
   function initMap() {
     if (typeof L === 'undefined') return;
     map = L.map('moscowMap', {
-      center: [55.745, 37.58],
+      crs: L.CRS.EPSG3395,
+      center: [55.745, 37.575],
       zoom: 11,
+      minZoom: 9,
+      maxZoom: 18,
       scrollWheelZoom: false
     });
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      maxZoom: 18,
-      attribution: '&copy; OpenStreetMap &copy; CARTO'
-    }).addTo(map);
+    yandexSchemeLayer = L.tileLayer(
+      'https://core-renderer-tiles.maps.yandex.net/tiles?l=map&x={x}&y={y}&z={z}&scale=2&lang=ru_RU',
+      {
+        minZoom: 9,
+        maxZoom: 18,
+        tileSize: 256,
+        attribution: '&copy; <a href="https://yandex.ru/maps" target="_blank" rel="noopener">Яндекс Карты</a>'
+      }
+    ).addTo(map);
+
+    yandexSatelliteLayer = L.tileLayer(
+      'https://core-sat.maps.yandex.net/tiles?l=sat&x={x}&y={y}&z={z}&lang=ru_RU',
+      {
+        minZoom: 9,
+        maxZoom: 18,
+        tileSize: 256,
+        attribution: '&copy; <a href="https://yandex.ru/maps" target="_blank" rel="noopener">Яндекс Карты (Спутник)</a>'
+      }
+    );
 
     shortlistLayer = L.layerGroup().addTo(map);
     reserveLayer = L.layerGroup().addTo(map);
@@ -192,7 +212,21 @@
     });
 
     document.getElementById('resetMapViewBtn').addEventListener('click', () => {
-      map.flyTo([55.745, 37.58], 11, { duration: 0.7 });
+      map.flyTo([55.745, 37.575], 11, { duration: 0.7 });
+    });
+
+    document.querySelectorAll('[data-map-style]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const style = btn.dataset.mapStyle;
+        document.querySelectorAll('[data-map-style]').forEach((b) => b.classList.toggle('active', b === btn));
+        if (style === 'satellite') {
+          if (map.hasLayer(yandexSchemeLayer)) map.removeLayer(yandexSchemeLayer);
+          if (!map.hasLayer(yandexSatelliteLayer)) yandexSatelliteLayer.addTo(map);
+        } else {
+          if (map.hasLayer(yandexSatelliteLayer)) map.removeLayer(yandexSatelliteLayer);
+          if (!map.hasLayer(yandexSchemeLayer)) yandexSchemeLayer.addTo(map);
+        }
+      });
     });
 
     renderMapSidebar();

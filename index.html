@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <!-- Sticky Top Navigation -->
@@ -35,15 +35,24 @@
       <div class="header-actions">
         <button type="button" class="btn-pill btn-pill-ghost" id="favoritesToggleBtn" title="Показать избранные ЖК">
           <span class="star-icon">★</span>
-          <span>Избранное</span>
+          <span class="btn-label-full">Избранное</span>
           <span class="badge-count" id="favoritesCount">0</span>
         </button>
         <button type="button" class="btn-pill btn-pill-accent" id="openCompareDrawerBtn" disabled>
-          <span>Сравнить</span>
+          <span class="btn-label-full">Сравнить</span>
+          <span class="btn-label-short">Сравн.</span>
           <span class="badge-count" id="compareCount">0</span>
         </button>
       </div>
     </div>
+    <nav class="mobile-nav" aria-label="Разделы сайта">
+      <a href="#map-section">Карта</a>
+      <a href="#compare-section">Цены</a>
+      <a href="#shortlist-section">6 ЖК</a>
+      <a href="#rejected-section">Отсеянные</a>
+      <a href="#finance-section">Ипотека</a>
+      <a href="#checklist-section">Чек-лист</a>
+    </nav>
   </header>
 
   <!-- Hero Section -->
@@ -145,15 +154,19 @@
             <p class="section-sub">Кликните по метке на карте или по комплексу в списке, чтобы оценить окружение, транспорт и открыть точку в Яндекс Картах.</p>
           </div>
           <div class="map-toggles">
+            <div class="map-style-switch" role="group" aria-label="Слой Яндекс Карт">
+              <button type="button" class="map-style-btn active" data-map-style="scheme">Схема</button>
+              <button type="button" class="map-style-btn" data-map-style="satellite">Спутник</button>
+            </div>
             <label class="toggle-chip">
               <input type="checkbox" id="toggleReserveMap" checked />
               <span class="dot dot-reserve"></span>
-              <span>Резерв (Северный Порт)</span>
+              <span>Резерв</span>
             </label>
             <label class="toggle-chip">
               <input type="checkbox" id="toggleRejectedMap" />
               <span class="dot dot-rejected"></span>
-              <span>Показать отсеянные ЖК (8)</span>
+              <span>Отсеянные (8)</span>
             </label>
             <button type="button" class="btn-small" id="resetMapViewBtn">Вся Москва</button>
           </div>
@@ -589,7 +602,7 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

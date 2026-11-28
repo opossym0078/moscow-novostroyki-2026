@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Новостройки Москвы до 25 млн ₽ — Шорт-лист и стратегия (Ноябрь 2026)</title>
+  <meta name="description" content="Интерактивный разбор 6 проверенных ЖК Москвы до 25 млн ₽ (не студии от 36 м², потолки от 2,7 м, парк или река): карта локаций, реальные лоты, плюсы/минусы приёмок, сравнение цен и калькулятор ипотеки." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">25М</span>
+        <div class="brand-text">
+          <span class="brand-title">Шорт-лист Москвы</span>
+          <span class="brand-sub">Ноябрь 2026 · до 25 млн ₽</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Навигация по разделам">
+        <a href="#map-section">Карта</a>
+        <a href="#compare-section">Цены и сравнение</a>
+        <a href="#shortlist-section">6 ЖК + резерв</a>
+        <a href="#rejected-section">Отсеянные</a>
+        <a href="#finance-section">Ипотека и врач</a>
+        <a href="#checklist-section">Чек-лист</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-pill btn-pill-ghost" id="favoritesToggleBtn" title="Показать избранные ЖК">
+          <span class="star-icon">★</span>
+          <span>Избранное</span>
+          <span class="badge-count" id="favoritesCount">0</span>
+        </button>
+        <button type="button" class="btn-pill btn-pill-accent" id="openCompareDrawerBtn" disabled>
+          <span>Сравнить</span>
+          <span class="badge-count" id="compareCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <div class="eyebrow">Аналитический дашборд · Актуально на конец ноября 2026</div>
+          <h1>Новостройки Москвы до&nbsp;25&nbsp;млн&nbsp;₽: проверенный шорт-лист</h1>
+          <p class="hero-lead">
+            Из всего рынка отобраны <strong>6 жилых комплексов</strong> (+ 1 резерв), прошедших жёсткую проверку по&nbsp;лотам,
+            проектным декларациям <em>наш.дом.рф</em>, реальным приёмкам и&nbsp;отзывам жильцов.
+          </p>
+          <div class="criteria-row" aria-label="Критерии отбора">
+            <span class="criteria-chip">Не студия ≥ 36 м²</span>
+            <span class="criteria-chip">Потолки ≥ 2,7 м</span>
+            <span class="criteria-chip">Бюджет ≤ 25 млн ₽</span>
+            <span class="criteria-chip">Рельсы пешком</span>
+            <span class="criteria-chip">Парк / река с видом</span>
+            <span class="criteria-chip">Без провалов по срокам</span>
+          </div>
+        </div>
+
+        <aside class="hero-stats" aria-label="Сводка рынка">
+          <div class="stat-tile">
+            <span class="stat-label">Ключевая ставка ЦБ</span>
+            <span class="stat-value mono">14,00%</span>
+            <span class="stat-note">След. заседание — 18 дек 2026</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Средняя ипотека (ДОМ.РФ)</span>
+            <span class="stat-value mono">18,76%</span>
+            <span class="stat-note">Минимум по рынку — 15,9%</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">В шорт-листе</span>
+            <span class="stat-value mono">6 + 1</span>
+            <span class="stat-note">15 популярных ЖК отсеяны</span>
+          </div>
+          <div class="stat-tile stat-tile-urgent">
+            <span class="stat-label">Ближайший дедлайн</span>
+            <span class="stat-value mono">30 ноя</span>
+            <span class="stat-note">Скидки до 25% ЛСР и FORMA</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 3 Quick Verdicts -->
+      <div class="quick-picks">
+        <button type="button" class="pick-card" data-jump="moments">
+          <div class="pick-tag pick-tag-emerald">Лучший баланс</div>
+          <div class="pick-title">ЖК «Moments»</div>
+          <div class="pick-desc">Готовый white box, прямой вид на Покровское-Стрешнево, ключи до 08.2027</div>
+          <div class="pick-meta mono">от 23,21 млн ₽ · 42,1 м² · СЗАО</div>
+        </button>
+        <button type="button" class="pick-card" data-jump="mikhalkovsky">
+          <div class="pick-tag pick-tag-teal">Готовые дома</div>
+          <div class="pick-title">ЖК «Михалковский»</div>
+          <div class="pick-desc">5 из 7 корпусов сданы у усадьбы и прудов, запас 4–6 млн ₽ под ремонт</div>
+          <div class="pick-meta mono">от 19,09 млн ₽ · 37,4 м² · САО</div>
+        </button>
+        <button type="button" class="pick-card" data-jump="zilart">
+          <div class="pick-tag pick-tag-slate">Ликвидность у центра</div>
+          <div class="pick-title">«ЗИЛАРТ СПАРК» и «Символ»</div>
+          <div class="pick-desc">5–8 мин до метро, высокие видовые этажи и лучшая экономика под 11,9% в «Символе»</div>
+          <div class="pick-meta mono">19,71–24,20 млн ₽ · ЮАО / ЮВАО</div>
+        </button>
+      </div>
+
+      <!-- 2 Key Market Warnings -->
+      <div class="warning-strip">
+        <div class="warning-item">
+          <span class="warning-icon" aria-hidden="true">!</span>
+          <div>
+            <strong>Отдельной льготной ипотеки для врачей в Москве нет.</strong>
+            Программы с субсидией 40–50% («Социальная» и «Бюджетная ипотека») работают только в Московской области при работе в областных госучреждениях и покупке жилья в Подмосковье.
+          </div>
+        </div>
+        <div class="warning-item">
+          <span class="warning-icon" aria-hidden="true">₽</span>
+          <div>
+            <strong>Осторожно с «двумя прайсами»: скидка сгорает на рассрочке и 11,9%.</strong>
+            Цены 19–24 млн ₽ действуют при 100% оплате или обычной ипотеке; переход на рассрочку 0% или субсидию 11,9% убирает 10–25% дисконта — в 25 млн по базе влезают только «Символ» и нижний порог «WAVE».
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main>
+    <!-- Section 1: Interactive Map -->
+    <section class="section" id="map-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">01 · География и транспорт</span>
+            <h2>Интерактивная карта локаций</h2>
+            <p class="section-sub">Кликните по метке на карте или по комплексу в списке, чтобы оценить окружение, транспорт и открыть точку в Яндекс Картах.</p>
+          </div>
+          <div class="map-toggles">
+            <label class="toggle-chip">
+              <input type="checkbox" id="toggleReserveMap" checked />
+              <span class="dot dot-reserve"></span>
+              <span>Резерв (Северный Порт)</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="toggleRejectedMap" />
+              <span class="dot dot-rejected"></span>
+              <span>Показать отсеянные ЖК (8)</span>
+            </label>
+            <button type="button" class="btn-small" id="resetMapViewBtn">Вся Москва</button>
+          </div>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-sidebar" id="mapSidebar" aria-label="Список комплексов на карте"></div>
+          <div class="map-stage">
+            <div id="moscowMap" class="leaflet-host" role="region" aria-label="Карта новостроек Москвы"></div>
+            <div class="map-legend">
+              <span><i class="legend-dot legend-echelon1"></i> 1-й эшелон (запас на ремонт)</span>
+              <span><i class="legend-dot legend-echelon2"></i> 2-й эшелон (метраж / white box)</span>
+              <span><i class="legend-dot legend-reserve"></i> Резерв</span>
+              <span><i class="legend-dot legend-rejected"></i> Отсеян</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Price Chart & Comparison Matrix -->
+    <section class="section section-tinted" id="compare-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">02 · Два эшелона рынка</span>
+            <h2>Реальная цена vs «базовый» прайс и матрица компромиссов</h2>
+            <p class="section-sub">Наглядно видно, кто оставляет запас 4–6 млн ₽ на ремонт, а где удорожание под рассрочку/субсидию пробивает потолок 25 млн ₽.</p>
+          </div>
+          <div class="echelon-legend">
+            <span class="pill-tag tag-e1">1-й эшелон: запас на ремонт</span>
+            <span class="pill-tag tag-e2">2-й эшелон: класс / white box</span>
+          </div>
+        </div>
+
+        <!-- Visual Price Chart -->
+        <div class="card chart-card">
+          <div class="chart-header">
+            <div>
+              <h3>Вилка цен по 6 комплексам шорт-листа (млн ₽)</h3>
+              <p class="muted">Тёмная точка — цена за 100% / рыночную ипотеку; светлый контур — базовый прайс для рассрочки и 11,9%. Пунктир — потолок 25 млн ₽.</p>
+            </div>
+            <div class="chart-legend-inline">
+              <span><i class="swatch swatch-promo"></i> Цена со скидкой</span>
+              <span><i class="swatch swatch-base"></i> Базовый прайс</span>
+              <span><i class="swatch swatch-limit"></i> Потолок 25 млн ₽</span>
+            </div>
+          </div>
+          <div id="priceChartContainer" class="price-chart"></div>
+        </div>
+
+        <!-- Sortable Comparison Table -->
+        <div class="card table-card">
+          <div class="table-toolbar">
+            <div>
+              <h3>Сводная матрица параметров</h3>
+              <p class="muted">Нажмите на заголовок столбца для сортировки или отметьте 2–3 ЖК для сравнения «лицом к лицу».</p>
+            </div>
+            <div class="table-hint">Скролл таблицы вправо на узких экранах →</div>
+          </div>
+          <div class="table-scroll">
+            <table class="matrix-table" id="matrixTable">
+              <thead>
+                <tr>
+                  <th class="col-check">Сравн.</th>
+                  <th data-sort="rank" class="sortable">ЖК и округ ⇅</th>
+                  <th data-sort="priceMin" class="sortable">Цена (акция) ⇅</th>
+                  <th data-sort="baseMin" class="sortable">Базовый прайс ⇅</th>
+                  <th data-sort="ceilingMin" class="sortable">Потолки ⇅</th>
+                  <th data-sort="walkMin" class="sortable">Рельсы пешком ⇅</th>
+                  <th data-sort="keysYear" class="sortable">Ключи ⇅</th>
+                  <th>Отделка</th>
+                  <th>Надёжность</th>
+                  <th>Главный компромисс</th>
+                </tr>
+              </thead>
+              <tbody id="matrixTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Detailed Shortlist Cards -->
+    <section class="section" id="shortlist-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">03 · Детальный разбор</span>
+            <h2>6 вариантов шорт-листа: лоты, плюсы, минусы и ссылки</h2>
+            <p class="section-sub">Отфильтруйте по эшелону, отделке, сроку ключей или времени до рельсового транспорта. Звёздочкой можно сохранить фавориты и заметки в браузере.</p>
+          </div>
+        </div>
+
+        <!-- Filter & Sort Bar -->
+        <div class="filter-bar" role="region" aria-label="Фильтры шорт-листа">
+          <div class="filter-group">
+            <span class="filter-label">Эшелон</span>
+            <div class="chip-row" id="echelonFilters">
+              <button type="button" class="filter-chip active" data-echelon="all">Все (6)</button>
+              <button type="button" class="filter-chip" data-echelon="1">1-й: запас на ремонт</button>
+              <button type="button" class="filter-chip" data-echelon="2">2-й: метраж / white box</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Отделка</span>
+            <div class="chip-row" id="finishFilters">
+              <button type="button" class="filter-chip active" data-finish="all">Любая</button>
+              <button type="button" class="filter-chip" data-finish="whitebox">Есть white box</button>
+              <button type="button" class="filter-chip" data-finish="rough">Без отделки</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Срок ключей</span>
+            <div class="chip-row" id="keysFilters">
+              <button type="button" class="filter-chip active" data-keys="all">Любой</button>
+              <button type="button" class="filter-chip" data-keys="2027">Сданы / до 2027</button>
+              <button type="button" class="filter-chip" data-keys="2028">2028</button>
+              <button type="button" class="filter-chip" data-keys="2029">2029–2030</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Рельсы</span>
+            <div class="chip-row" id="metroFilters">
+              <button type="button" class="filter-chip active" data-metro="all">Любое</button>
+              <button type="button" class="filter-chip" data-metro="10">≤ 10 мин пешком</button>
+            </div>
+          </div>
+
+          <div class="filter-group filter-sort">
+            <label for="sortSelect" class="filter-label">Сортировка</label>
+            <select id="sortSelect" class="select-input">
+              <option value="rank">По рекомендации отчёта</option>
+              <option value="priceAsc">Сначала дешевле (акция)</option>
+              <option value="baseAsc">Сначала дешевле (база)</option>
+              <option value="ceilingDesc">Выше потолки</option>
+              <option value="walkAsc">Ближе к метро / МЦК</option>
+              <option value="keysAsc">Быстрее ключи</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Shortlist Cards Grid -->
+        <div id="shortlistGrid" class="shortlist-grid"></div>
+
+        <!-- Reserve Option -->
+        <div id="reserveContainer" class="reserve-wrap"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Rejected Complexes -->
+    <section class="section section-tinted" id="rejected-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">04 · Антирейтинг и отсев</span>
+            <h2>Почему отсеяны 15 популярных ЖК</h2>
+            <p class="section-sub">Эти комплексы проходят первичные фильтры на агрегаторах, но отпадают при проверке реальной эксплуатации, приёмок, сроков или бюджета.</p>
+          </div>
+          <div class="segmented-tabs" role="tablist">
+            <button type="button" class="seg-tab active" data-rej-tab="quality" role="tab" aria-selected="true">По приёмкам и срокам (7)</button>
+            <button type="button" class="seg-tab" data-rej-tab="budget" role="tab" aria-selected="false">Вне бюджета и фильтров (8)</button>
+          </div>
+        </div>
+
+        <div id="rejectedQualityGrid" class="rejected-grid"></div>
+        <div id="rejectedBudgetGrid" class="overbudget-grid hidden"></div>
+      </div>
+    </section>
+
+    <!-- Section 5: Financial Strategy & Mortgage Simulator -->
+    <section class="section" id="finance-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">05 · Финансовая стратегия ноября 2026</span>
+            <h2>100% оплата, ипотека или рассрочка — и реальные льготы врача</h2>
+            <p class="section-sub">Выберите реальный лот из шорт-листа и проверьте математику: когда выгоднее субсидированная ставка 11,9%, а когда — рыночная ипотека от цены со скидкой.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Simulator -->
+        <div class="card calc-card">
+          <div class="calc-top">
+            <div>
+              <h3>Калькулятор стратегии оплаты (с учётом рефинансирования)</h3>
+              <p class="muted">Расчёт по аннуитетной формуле: сравнивает ежемесячный платёж, выплаченные суммы и остаток тела долга на момент рефинансирования.</p>
+            </div>
+            <div class="calc-presets" id="calcPresets" aria-label="Пресеты реальных лотов"></div>
+          </div>
+
+          <div class="calc-grid">
+            <div class="calc-controls">
+              <div class="control-row">
+                <div class="control-head">
+                  <label for="calcPromoPrice">Цена со скидкой (100% / рыночная)</label>
+                  <span class="mono control-val" id="calcPromoPriceVal">19,71 млн ₽</span>
+                </div>
+                <input type="range" id="calcPromoPrice" min="16" max="26" step="0.05" value="19.71" />
+              </div>
+
+              <div class="control-row">
+                <div class="control-head">
+                  <label for="calcBasePrice">Базовый прайс (под 11,9% / рассрочку)</label>
+                  <span class="mono control-val" id="calcBasePriceVal">21,90 млн ₽</span>
+                </div>
+                <input type="range" id="calcBasePrice" min="18" max="35" step="0.05" value="21.90" />
+                <div class="control-sub mono" id="calcMarkupInfo">Наценка к цене со скидкой: +11,1% (+2,19 млн ₽)</div>
+              </div>
+
+              <div class="control-row">
+                <div class="control-head">
+                  <label for="calcDown">Первоначальный взнос</label>
+                  <span class="mono control-val" id="calcDownVal">6,00 млн ₽</span>
+                </div>
+                <input type="range" id="calcDown" min="3" max="15" step="0.5" value="6" />
+              </div>
+
+              <div class="control-split">
+                <div class="control-row">
+                  <div class="control-head">
+                    <label for="calcMarketRate">Рыночная ставка</label>
+                    <span class="mono control-val" id="calcMarketRateVal">18,76%</span>
+                  </div>
+                  <input type="range" id="calcMarketRate" min="15.0" max="22.0" step="0.05" value="18.76" />
+                </div>
+                <div class="control-row">
+                  <div class="control-head">
+                    <label for="calcSubRate">Субсид. ставка</label>
+                    <span class="mono control-val" id="calcSubRateVal">11,90%</span>
+                  </div>
+                  <input type="range" id="calcSubRate" min="6.0" max="15.0" step="0.1" value="11.9" />
+                </div>
+              </div>
+
+              <div class="control-split">
+                <div class="control-row">
+                  <div class="control-head">
+                    <label for="calcYears">Срок кредита</label>
+                    <span class="mono control-val" id="calcYearsVal">20 лет</span>
+                  </div>
+                  <input type="range" id="calcYears" min="10" max="30" step="1" value="20" />
+                </div>
+                <div class="control-row">
+                  <div class="control-head">
+                    <label for="calcRefiYear">Рефинансирование через</label>
+                    <span class="mono control-val" id="calcRefiYearVal">3 года</span>
+                  </div>
+                  <input type="range" id="calcRefiYear" min="1" max="10" step="1" value="3" />
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-results" id="calcResults"></div>
+          </div>
+
+          <div class="strategy-rules">
+            <div class="rule-box">
+              <div class="rule-num mono">01</div>
+              <div>
+                <strong>100% оплата — абсолютный лидер.</strong>
+                Забираете весь дисконт 10–27% и не платите банку проценты.
+              </div>
+            </div>
+            <div class="rule-box">
+              <div class="rule-num mono">02</div>
+              <div>
+                <strong>Ипотека с рефинансированием за 2–4 года.</strong>
+                Берите 11,9% только при наценке ≤ 10–11% («Символ»). При наценке 20–26% («WAVE», «Moments», «ÁLIA») выгоднее обычная ипотека со скидкой — тело долга сразу меньше на 5–8 млн ₽.
+              </div>
+            </div>
+            <div class="rule-box">
+              <div class="rule-num mono">03</div>
+              <div>
+                <strong>Рассрочка 0% — только под доход на остаток.</strong>
+                Имеет смысл, если капитал на вкладах под 13–15% или продаётся другая квартира, а потерянная скидка меньше дохода («Михалковский», «Символ»). В «Moments» и «ЗИЛАРТ СПАРК» скрытая ставка от 16%.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Benefits & Bank Rates -->
+        <div class="finance-two-col">
+          <!-- Doctor Benefits -->
+          <div class="card">
+            <h3>Что реально работает для молодого врача в Москве</h3>
+            <p class="muted" style="margin-bottom: 16px;">Профильные медпрограммы («Земский доктор», Сельская, подмосковная «Социальная ипотека») на Москву не распространяются. Работают 4 инструмента:</p>
+            <div class="benefits-list">
+              <div class="benefit-item">
+                <div class="benefit-head">
+                  <span class="benefit-badge">1</span>
+                  <strong>Семейная ипотека (шкала Минфина с 01.10.2026)</strong>
+                </div>
+                <p>При наличии ребёнка до 7 лет или ребёнка-инвалида (срок субсидии до 15 лет, обязательна прописка):</p>
+                <div class="family-scale mono">
+                  <span>1 реб. → <b>12%</b> (12 млн)</span>
+                  <span>2 дет. → <b>10%</b> (15 млн)</span>
+                  <span>3 дет. → <b>8%</b> (18 млн)</span>
+                  <span>4 дет. → <b>6%</b> (18 млн)</span>
+                  <span>5+ → <b>4%</b> (18 млн)</span>
+                </div>
+                <div class="benefit-highlight">Ключевое исключение: при первоначальном взносе от 50% ставка фиксируется на уровне <strong>6%</strong> независимо от числа детей.</div>
+              </div>
+
+              <div class="benefit-item">
+                <div class="benefit-head">
+                  <span class="benefit-badge">2</span>
+                  <strong>Корпоративный дисконт и акции девелоперов</strong>
+                </div>
+                <p>Публичные акции для медиков есть у «Самолёта» и «А101», но жертвовать качеством дома ради 2–3% нерационально. В офисах шорт-листа запрашивайте индивидуальную скидку работнику госздравоохранения (у ЛСР: купон −100 тыс. ₽ за визит до 30.11, в регионах −2% бюджетникам) и проверьте список партнёров профсоюза.</p>
+              </div>
+
+              <div class="benefit-item">
+                <div class="benefit-head">
+                  <span class="benefit-badge">3</span>
+                  <strong>Выбор банка + зарплатный / витринный дисконт</strong>
+                </div>
+                <p>Разброс базовых ставок по рынку — <strong>3,5 п.п.</strong> (см. рейтинг справа). Дополнительно работают зарплатные скидки (до −1 п.п. в Сбере) и персональный дисконт на витрине Домклик (−0,2–1,5 п.п. в ноябре 2026).</p>
+              </div>
+
+              <div class="benefit-item">
+                <div class="benefit-head">
+                  <span class="benefit-badge">4</span>
+                  <strong>Налоговый вычет до 650 тыс. ₽</strong>
+                </div>
+                <p>При официальном доходе с НДФЛ: возврат до <strong>260 тыс. ₽</strong> за покупку квартиры + до <strong>390 тыс. ₽</strong> за уплаченные проценты по ипотеке.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bank Rates Interactive Chart -->
+          <div class="card">
+            <div class="bank-head">
+              <div>
+                <h3>Ставки банков (обзор ДОМ.РФ на 25.11.2026)</h3>
+                <p class="muted">Кликните по любому банку — ставка сразу подставится в калькулятор выше.</p>
+              </div>
+              <a class="ext-link-mini" href="https://xn--h1alcedd.xn--d1aqf.xn--p1ai/news/obzor-stavok-po-ipoteke-v-bankakh-na-25-noyabrya-2026-goda/" target="_blank" rel="noopener">Источник ДОМ.РФ ↗</a>
+            </div>
+            <div id="bankRatesList" class="bank-rates"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Checklist, Deadlines & Sources -->
+    <section class="section section-tinted" id="checklist-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">06 · План действий</span>
+            <h2>Дедлайны акций, чек-лист перед бронированием и источники</h2>
+            <p class="section-sub">Отмечайте выполненные пункты — прогресс сохраняется автоматически в вашем браузере.</p>
+          </div>
+        </div>
+
+        <!-- Promo Deadlines -->
+        <div class="deadlines-grid" id="deadlinesGrid"></div>
+
+        <!-- Interactive Checklist -->
+        <div class="card checklist-card">
+          <div class="checklist-header">
+            <div>
+              <h3>Чек-лист перед бронированием (5 шагов)</h3>
+              <p class="muted">Критичные проверки до подписания ДДУ и внесения брони.</p>
+            </div>
+            <div class="checklist-progress-wrap">
+              <span class="mono" id="checklistProgressText">0 / 5 выполнено</span>
+              <div class="progress-bar"><div class="progress-fill" id="checklistProgressFill"></div></div>
+            </div>
+          </div>
+          <div id="checklistItems" class="checklist-items"></div>
+        </div>
+
+        <!-- Sources Accordion -->
+        <div class="card sources-card">
+          <div class="sources-head">
+            <div>
+              <h3>База проверенных ссылок и первоисточников</h3>
+              <p class="muted">Каталоги застройщиков, карточки наш.дом.рф, отзывы жильцов, отчёты приёмок и финансовая аналитика из исследования.</p>
+            </div>
+            <input type="search" id="sourcesSearch" class="search-input" placeholder="Поиск по ЖК или ресурсу..." aria-label="Поиск по источникам" />
+          </div>
+          <div id="sourcesGrid" class="sources-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Новостройки Москвы до 25 млн ₽ · Шорт-лист (Ноябрь 2026)</strong>
+        <p class="muted">Собрано на основе аналитического отчёта (цены, акции и ставки актуальны на конец ноября 2026 года). Перед сделкой проверяйте высоту потолков, наличие лотов и график платежей в ДДУ.</p>
+      </div>
+      <a href="#top" class="btn-small">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <!-- Side-by-Side Comparison Modal / Drawer -->
+  <div class="modal-backdrop hidden" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h3 id="compareModalTitle">Сравнение выбранных ЖК</h3>
+          <p class="muted">Лицом к лицу по цене, потолкам, транспорту, срокам и ключевым рискам</p>
+        </div>
+        <div class="modal-head-actions">
+          <button type="button" class="btn-small" id="clearCompareBtn">Очистить</button>
+          <button type="button" class="btn-icon" id="closeCompareModalBtn" aria-label="Закрыть сравнение">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="compareModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Favorites Modal -->
+  <div class="modal-backdrop hidden" id="favoritesModal" role="dialog" aria-modal="true" aria-labelledby="favoritesModalTitle">
+    <div class="modal-panel modal-panel-sm">
+      <div class="modal-head">
+        <div>
+          <h3 id="favoritesModalTitle">Избранные ЖК и личные заметки</h3>
+          <p class="muted">Сохраняется локально в вашем браузере</p>
+        </div>
+        <button type="button" class="btn-icon" id="closeFavoritesModalBtn" aria-label="Закрыть избранное">✕</button>
+      </div>
+      <div class="modal-body" id="favoritesModalBody"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -2510,12 +2510,35 @@ input[type="range"] {
     line-height: 1.25;
   }
   .leaflet-host {
-    height: 370px;
+    height: 450px;
   }
   .leaflet-popup-content {
-    min-width: 205px;
-    max-width: 245px;
-    margin: 12px;
+    min-width: 215px;
+    max-width: 260px;
+    margin: 11px 12px;
+  }
+  .popup-title {
+    font-size: 0.93rem;
+  }
+  .popup-sub {
+    font-size: 0.75rem;
+    margin-bottom: 6px;
+  }
+  .popup-stats {
+    gap: 5px;
+    margin-bottom: 7px;
+  }
+  .popup-stat {
+    padding: 4px 6px;
+    font-size: 0.71rem;
+  }
+  .popup-stat b {
+    font-size: 0.75rem;
+  }
+  .popup-note {
+    font-size: 0.75rem;
+    margin-bottom: 8px;
+    line-height: 1.35;
   }
   .filter-bar {
     padding: 14px;

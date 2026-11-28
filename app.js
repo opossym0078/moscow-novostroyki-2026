@@ -33,6 +33,7 @@
   let shortlistLayer = null;
   let reserveLayer = null;
   let rejectedLayer = null;
+  let pendingPopupZoom = null;
   const markerMap = new Map();
 
   function loadJSON(key, fallback) {
@@ -96,6 +97,11 @@
     reserveLayer = L.layerGroup().addTo(map);
     rejectedLayer = L.layerGroup();
 
+    const popupOptions = {
+      autoPan: false,
+      maxWidth: 290
+    };
+
     // Shortlist markers
     SHORTLIST_DATA.forEach((item) => {
       const cls = item.echelon === 1 ? 'pin-e1' : 'pin-e2';
@@ -122,7 +128,7 @@
           <button type="button" class="popup-btn popup-btn-primary" data-popup-jump="${item.id}">К разбору ↓</button>
           <a class="popup-btn" href="${item.yandexMapUrl}" target="_blank" rel="noopener">Яндекс Карты ↗</a>
         </div>
-      `);
+      `, popupOptions);
 
       marker.on('click', () => {
         state.activeMapId = item.id;
@@ -153,7 +159,7 @@
         <button type="button" class="popup-btn popup-btn-primary" data-popup-jump="reserve">К карточке ↓</button>
         <a class="popup-btn" href="${RESERVE_DATA.yandexMapUrl}" target="_blank" rel="noopener">Яндекс Карты ↗</a>
       </div>
-    `);
+    `, popupOptions);
     resMarker.on('click', () => {
       state.activeMapId = RESERVE_DATA.id;
       renderMapSidebar();
@@ -174,9 +180,31 @@
         <div class="popup-title" style="color:#b43434;">Отсеян: ${title}</div>
         <div class="popup-sub">${dev}</div>
         <div class="popup-note">${reason}</div>
-      `);
+      `, popupOptions);
       return m;
     };
+
+    // Always center the opened popup card completely inside the map viewport
+    map.on('popupopen', (e) => {
+      const popup = e.popup;
+      const latlng = popup.getLatLng();
+      if (!latlng) return;
+      const targetZoom = pendingPopupZoom !== null ? pendingPopupZoom : map.getZoom();
+      pendingPopupZoom = null;
+
+      requestAnimationFrame(() => {
+        const mapHeight = map.getSize().y || 440;
+        const popupEl = popup.getElement();
+        const popupH = popupEl ? popupEl.offsetHeight : 230;
+        const maxShift = Math.max(40, Math.round(mapHeight / 2 - 46));
+        const shiftY = Math.min(Math.round(popupH / 2 + 16), maxShift);
+
+        const pt = map.project(latlng, targetZoom);
+        pt.y -= shiftY;
+        const centeredLatLng = map.unproject(pt, targetZoom);
+        map.setView(centeredLatLng, targetZoom, { animate: true, duration: 0.45 });
+      });
+    });
 
     REJECTED_QUALITY.forEach((r) => {
       if (r.coordsAlt) {
@@ -289,11 +317,19 @@
       state.activeMapId = id;
       renderMapSidebar();
     }
-    document.getElementById('map-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const scrollTarget = window.innerWidth <= 1080
+      ? document.querySelector('.map-stage')
+      : document.getElementById('map-section');
+    if (scrollTarget) {
+      scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
     setTimeout(() => {
-      map.flyTo(marker.getLatLng(), 13, { duration: 0.75 });
+      pendingPopupZoom = Math.max(map.getZoom(), 13);
+      if (marker.isPopupOpen()) {
+        marker.closePopup();
+      }
       marker.openPopup();
-    }, 280);
+    }, 240);
   }
 
   /* ---------------- Price Chart ---------------- */
